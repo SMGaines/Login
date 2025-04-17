@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/joeart.css"> 
+    <title>Offer Submitted</title>
+</head>
+<body>
+    <table style="margin:auto;">
+        <tr>
+            <th style='padding-bottom:50px'><span class='largeRedText'>Offer Submitted</span></th>
+        </tr>
+        <tr>
+            <th style='padding-bottom:50px;'>
+                <div style='display:flex; justify-content: center;'>
+                    <img src="<%= artWork.imageURL %>" alt="Unknown image" width="90%"/>
+                </div>
+            </th>
+        </tr>
+        <tr>
+            <th style='padding-bottom:20px'><span class='confirmationText'>Thankyou, <%= offer.userName %></span></th>
+         </tr>
+         <tr>
+            <th style='padding-bottom:10px'><span class='confirmationText'>Your bid of </span></th>
+         </tr>
+         <tr>
+            <th style='padding-bottom:10px'><span class='confirmationRedText'>AUD  <%= offer.offerValue %> for <%= artWork.name %></span></th>
+         </tr>
+         <tr>
+            <th style='padding-bottom:20px'><span class='confirmationText'>has been submitted</span></th>
+         </tr>
+         <tr>
+            <th style='padding-bottom:20px'><span class='confirmationText'>and an email has been sent to</span></th>
+         </tr>
+         <tr>
+            <th style='padding-bottom:20px'><span class='confirmationRedText'><%= offer.emailAddress %></span></th>
+         </tr>
+         <tr>
+            <th style='padding-bottom:20px'><span class='confirmationText'>We will be in touch soon!</span></th>
+         </tr>
+         <tr>
+            <th style='padding-bottom:20px'><span class='confirmationText'>Thanks, Joe & the team</span></th>
+         </tr>
+    </table>
+
+</body>
+</html>

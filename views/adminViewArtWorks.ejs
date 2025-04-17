@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Art Works</title>
+  <link rel="stylesheet" type="text/css" href="css/joeart.css"> 
+</head>
+<body>
+  <% if (typeof message !== 'undefined') { %>
+    <script>
+      alert("<%= message %>");
+    </script>
+  <% } %>
+  <div class="largeLabel">ArtWork List</div>
+  <hr>
+  <% if (artWorks.length === 0) { %>
+    <p>No artWorks available.</p>
+  <% } else { %>
+    <div>
+      <% artWorks.forEach(artwork => { %>
+        <div>
+           <div class="largeLabel"><%= artwork.name %></div><br>
+          <a href="adminViewArtWork?id=<%= artwork._id %>"><img src="<%= artwork.imageURL %>" alt="<%= artwork.name %>" width="50%"/></a><br>
+          <div class="mediumText">Offers: <%= artwork.offers.length %></div><br>
+        </div>
+        <hr>
+      <% }) %>
+    </div>
+  <% } %>
+  <button class='largeButton' type='submit' onclick="location.href='/admin'">Back</button>
+</body>
+</html>

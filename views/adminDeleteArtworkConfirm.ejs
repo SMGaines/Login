@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/joeart.css"> 
+    <title>Make an Offer</title>
+</head>
+<body>
+  <div>
+    <div class="largeText">ArtWork: <%= artWork.name %></div><br>
+    <img src="<%= artWork.imageURL %>" alt="<%= artWork.name %>" width="30%"/>
+    <button class="largeButton" class='largeButton' type='submit' onclick="location.href='/adminDeleteArtwork?id=<%= artWork._id %>'">Confirm Delete</button>
+    <button class="largeButton" class='largeButton' type='submit' onclick="location.href='/adminGetAllArtworks %>'">Cancel</button>
+  </div>
+</body>
+</html>

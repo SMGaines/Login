@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/joeart.css"> 
+    <title>Make an Offer</title>
+</head>
+<body>
+  <div>
+    <div class="largeText">ArtWork: <%= artWork.name %></div><br>
+    <div class="mediumText">Artist: <%= artWork.artist %></div><br>
+    <div class="mediumText">Description:<%= artWork.description %></div><br>
+    <img src="<%= artWork.imageURL %>" alt="<%= artWork.name %>" width="30%"/>
+    <form action="/makeOffer" method="POST">
+      <input type="hidden" id="artWorkID" name="artWorkID" value="<%= artWork._id %>">
+      <label class="mediumText" for="offerName">Name:</label><br>
+      <input class="mediumText" type="text" id="offerName" name="offerName" required><br><br>
+
+      <label class="mediumText" for="offerEmail">Email:</label><br>
+      <input class="mediumText" type="text" id="offerEmail" name="offerEmail" required><br><br>
+
+      <label class="mediumText" for="offerValue">Offer (AUD):</label><br>
+      <input class="mediumText" type="number" min='1' id="offerValue" name="offerValue" required><br><br>
+
+      <button class="largeButton" type="submit">Make Offer</button>
+    </form>
+    <button class="largeButton" class='largeButton' type='submit' onclick="location.href='/viewArtwork?id=<%= artWork._id %>'">Cancel</button>
+  </div>
+</body>
+</html>

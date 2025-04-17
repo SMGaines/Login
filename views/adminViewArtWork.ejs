@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/joeart.css"> 
+    <title>View ArtWork</title>
+</head>
+<body>
+    <div>
+      <div class="largeLabel">ArtWork</div><br>
+      <div class="largeText"><%= artWork.name %></div><br>
+      <div class="mediumLabel">Artist</div><br>
+      <div class="mediumText"><%= artWork.artist %></div><br>
+      <div class="mediumLabel">Description:</div><br>
+      <div class="mediumText"><%= artWork.description %></div><br>
+      <div class="mediumLabel">ID</div><br>
+      <div class="mediumText"><%= artWork._id %></div><br>
+      <div class="mediumLabel">ReservePrice:</div><br>
+      <div class="mediumText"><%= artWork.reservePrice %></div><br>
+      <div class="mediumLabel">Buy Now Price:</div><br>
+      <div class="mediumText"><%= artWork.buyNowPrice %></div><br>
+      <img src="<%= artWork.imageURL %>" alt="<%= artWork.name %>" width="30%"/><br>
+      <img src="<%= artWork.qrCodeURL %>" alt="<%= artWork.name %>" width="30%"/>
+
+        <div class="mediumText">Offers:</div>
+        <%if (artWork.offers.length === 0) { %>
+            <div class="mediumText">No offers yet.</div>
+        <% } else { %>
+          <ul>
+            <% artWork.offers.forEach(offer => { %>
+              <li>
+                <strong><%= offer.userName %></strong>(<%= offer.emailAddress %>) offered $<%= offer.offerValue.toFixed(2) %> 
+                <%const formatted = new Intl.DateTimeFormat('en-GB', {
+                  weekday: 'short',
+                  year: 'numeric',
+                  month: 'short',
+                  day: '2-digit',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                  second: '2-digit',
+                  timeZoneName: 'short' // gets "CEST", "EST", etc
+                }).format(offer.date); %>
+                <%= formatted %> 
+              </li>
+            <% }) } %>
+          </ul>
+          <button class='largeButton' type='submit' onclick="location.href='/adminGetAllArtworks'">Back</button>
+          <button class='largeButton' type='submit' onclick="location.href='/adminDeleteArtworkConfirm?id=<%= artWork._id %>'">Delete</button>
+    </div>
+</body>
+</html>

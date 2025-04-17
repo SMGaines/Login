@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" type="text/css" href="css/joeart.css"> 
+  <title>Add New Artwork</title>
+</head>
+<body>
+  <h1>Add New Artwork</h1>
+
+  <form action="/adminAddArtwork" method="POST" enctype="multipart/form-data">
+    <label class='mediumText' for="name">Title:</label><br>
+    <input class='mediumText' type="text" id="name" name="name" required><br><br>
+
+    <label class='mediumText' for="description">Description:</label><br>
+    <textarea class='mediumText' id="description" name="description" required></textarea><br><br>
+
+    <label class='mediumText' for="artist">Artist:</label><br>
+    <input class='mediumText' type="text" id="artist" name="artist" required><br><br>
+
+    <label class='mediumText' for="image">Image:</label><br>
+    <input class='mediumText' type="file" id="image" name="image" accept="image/*" required><br><br>
+
+    <label class='mediumText' for="qrCode">QR Code:</label><br>
+    <input class='mediumText' type="file" id="qrCode" name="qrCode" accept="image/*" required><br><br>
+
+    <label class="mediumText" for="reservePrice">Reserve Price:</label><br>
+    <input class="mediumText" type="number" min='1' id="reservePrice" name="reservePrice" required><br><br>
+
+    <label class="mediumText" for="buyNowPrice">Buy Now Price:</label><br>
+    <input class="mediumText" type="number" min='1' id="buyNowPrice" name="buyNowPrice" required><br><br>
+
+    <button class='largeButton' type="submit">Add Artwork</button>
+  </form>
+  <button class='largeButton' type='submit' onclick="location.href='/adminGetAllArtworks'">Cancel</button>
+</body>
+</html>

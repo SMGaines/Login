@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="css/joeart.css"> 
+    <title>View ArtWork</title>
+</head>
+<body>
+  <div>
+    <div class="largeLabel">ArtWork</div><br>
+    <div class="largeText"><%= artWork.name %></div><br>
+    <div class="mediumLabel">Artist</div><br>
+    <div class="mediumText"><%= artWork.artist %></div><br>
+    <div class="mediumLabel">Description:</div><br>
+    <div class="mediumText"><%= artWork.description %></div><br>
+    
+    <img src="<%= artWork.imageURL %>" alt="<%= artWork.name %>" width="30%"/>
+    
+    <button class='largeButton' type='submit' onclick="location.href='/makeOffer?id=<%= artWork._id %>'">Make an Offer</button>
+    <button class='largeButton' type='submit' onclick="location.href='/getAllArtWorks'">See All Artworks</button>
+  </div>
+</body>
+</html>

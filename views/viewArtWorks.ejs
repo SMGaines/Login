@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Art Works</title>
+  <link href="/css/output.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen py-8 px-4">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-center mb-6">ArtWork New List</h1>
+    <hr class="mb-6">
+
+    <% if (artWorks.length === 0) { %>
+      <p class="text-center text-gray-600">No artworks available.</p>
+    <% } else { %>
+      <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+        <% artWorks.forEach(artwork => { %>
+          <div class="bg-white rounded-xl shadow-md p-4 flex flex-col justify-between h-full w-full min-w-0">
+            <h2 class="text-sm font-semibold text-center break-words leading-tight">
+              <%= artwork.name %>
+            </h2>
+            <a href="viewArtWork?id=<%= artwork._id %>" class="block my-2">
+              <img src="<%= artwork.imageURL %>" alt="<%= artwork.name %>" class="w-full h-2 object-cover rounded-md" />
+            </a>
+            <p class="text-xs text-gray-700 text-center">Offers: <%= artwork.offers.length %></p>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
