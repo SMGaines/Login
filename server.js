@@ -1,3 +1,5 @@
+//JoeArt v1.0
+
 const express = require('express');
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
