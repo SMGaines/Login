@@ -27,6 +27,8 @@ router.get('/adminDeleteArtwork', isAdminAuthenticated, artWorkController.adminD
 router.get('/adminDeleteArtworkConfirm', isAdminAuthenticated, artWorkController.adminDeleteArtworkConfirm);
 router.get('/adminAddArtwork', isAdminAuthenticated, artWorkController.adminGetAddArtworkForm);
 router.post('/adminAddArtwork', isAdminAuthenticated, upload.fields([{ name: 'image', maxCount: 1 },{ name: 'qrCode', maxCount: 1 }]), artWorkController.adminPostNewArtwork);
+router.post('/adminEditArtwork', isAdminAuthenticated, upload.fields([{ name: 'image', maxCount: 1 },{ name: 'qrCode', maxCount: 1 }]), artWorkController.adminEditArtwork);
+router.get('/adminEditArtwork', isAdminAuthenticated, upload.fields([{ name: 'image', maxCount: 1 },{ name: 'qrCode', maxCount: 1 }]), artWorkController.adminEditArtworkForm);
 
 // User routes
 router.get('/viewArtwork', artWorkController.getArtWorkById);

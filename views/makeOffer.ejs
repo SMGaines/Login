@@ -3,29 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="css/joeart.css"> 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
     <title>Make an Offer</title>
 </head>
 <body>
-  <div>
-    <div class="largeText">ArtWork: <%= artWork.name %></div><br>
-    <div class="mediumText">Artist: <%= artWork.artist %></div><br>
-    <div class="mediumText">Description:<%= artWork.description %></div><br>
-    <img src="<%= artWork.imageURL %>" alt="<%= artWork.name %>" width="30%"/>
-    <form action="/makeOffer" method="POST">
-      <input type="hidden" id="artWorkID" name="artWorkID" value="<%= artWork._id %>">
-      <label class="mediumText" for="offerName">Name:</label><br>
-      <input class="mediumText" type="text" id="offerName" name="offerName" required><br><br>
+  <div class="container" style="max-width: 600px; margin-top: 40px;">
+    <div class="panel panel-default">
+      <div class="panel-body">
 
-      <label class="mediumText" for="offerEmail">Email:</label><br>
-      <input class="mediumText" type="text" id="offerEmail" name="offerEmail" required><br><br>
-
-      <label class="mediumText" for="offerValue">Offer (AUD):</label><br>
-      <input class="mediumText" type="number" min='1' id="offerValue" name="offerValue" required><br><br>
-
-      <button class="largeButton" type="submit">Make Offer</button>
-    </form>
-    <button class="largeButton" class='largeButton' type='submit' onclick="location.href='/viewArtwork?id=<%= artWork._id %>'">Cancel</button>
+      <h1 class="text-center"><%= artWork.name %></div><br>
+      <hr>
+      <div class="form-group">
+        <h4>Artist</h4>
+        <p><%= artWork.artist %></p>
+      </div>
+      <div class="form-group">
+        <h4>Description</h4>
+        <p><%= artWork.description %></p>
+      </div>
+      <div class="text-center" style="margin: 20px 0;">
+        <img src="<%= artWork.imageURL %>" alt="<%= artWork.name %>" class="img-responsive img-thumbnail center-block" style="max-height: 400px;" />
+      </div>
+      <form action="/makeOffer" method="POST">
+        <input type="hidden" id="artWorkID" name="artWorkID" value="<%= artWork._id %>">
+      
+        <div class="form-group">
+          <label for="offerName">Name:</label>
+          <input type="text" class="form-control" id="offerName" name="offerName" required>
+        </div>
+      
+        <div class="form-group">
+          <label for="offerEmail">Email:</label>
+          <input type="email" class="form-control" id="offerEmail" name="offerEmail" required>
+        </div>
+      
+        <div class="form-group">
+          <label for="offerValue">Offer (AUD):</label>
+          <input type="number" class="form-control" min="1" id="offerValue" name="offerValue" required>
+        </div>
+      
+        <button type="submit" class="btn btn-primary btn-block">Make Offer</button>
+      </form>
+      <a href="/viewArtwork?id=<%= artWork._id %>" class="btn btn-default btn-block">Cancel</a>
   </div>
 </body>
 </html>

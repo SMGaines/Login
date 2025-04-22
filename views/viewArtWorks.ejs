@@ -4,26 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Art Works</title>
-  <link href="/css/output.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
 </head>
-<body class="bg-gray-100 text-gray-800 min-h-screen py-8 px-4">
-  <div class="max-w-4xl mx-auto">
-    <h1 class="text-3xl font-bold text-center mb-6">ArtWork New List</h1>
-    <hr class="mb-6">
-
+<body class="bg-light">
+  <div class="container py-4">
+    <h1 class="text-center">Gallery</h1>
+    <hr>
     <% if (artWorks.length === 0) { %>
-      <p class="text-center text-gray-600">No artworks available.</p>
+      <p class="text-muted text-center">No artworks available.</p>
     <% } else { %>
-      <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+      <div class="row">
         <% artWorks.forEach(artwork => { %>
-          <div class="bg-white rounded-xl shadow-md p-4 flex flex-col justify-between h-full w-full min-w-0">
-            <h2 class="text-sm font-semibold text-center break-words leading-tight">
-              <%= artwork.name %>
-            </h2>
-            <a href="viewArtWork?id=<%= artwork._id %>" class="block my-2">
-              <img src="<%= artwork.imageURL %>" alt="<%= artwork.name %>" class="w-full h-2 object-cover rounded-md" />
-            </a>
-            <p class="text-xs text-gray-700 text-center">Offers: <%= artwork.offers.length %></p>
+          <div class="col-sm-6 col-md-6 mb-4">
+            <div class="panel panel-default">
+              <div class="panel-body text-center">
+                <h4 class="panel-title"><%= artwork.name %></h4>
+                <a href="viewArtWork?id=<%= artwork._id %>">
+                  <img src="<%= artwork.imageURL %>" alt="<%= artwork.name %>" class="img-responsive img-thumbnail center-block" />
+                </a>
+                <p class="text-muted">Offers: <%= artwork.offers.length %></p>
+              </div>
+            </div>
           </div>
         <% }) %>
       </div>

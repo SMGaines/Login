@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Artwork</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
+</head>
+<body>
+  <div class="container" style="max-width: 600px; margin-top: 40px;">
+    <div class="panel panel-info">
+      <div class="panel-heading text-center">
+        <h2>Edit Artwork</h2>
+      </div>
+      <div class="panel-body">
+        <form action="/adminEditArtwork" method="POST" enctype="multipart/form-data">
+          <input type="hidden" name="artworkID" value="<%= artWork._id %>">
+
+          <div class="form-group">
+            <label for="name">Title:</label>
+            <input type="text" class="form-control" id="name" name="name" value="<%= artWork.name %>" required>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description:</label>
+            <textarea class="form-control" id="description" name="description" rows="4" required><%= artWork.description %></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="artist">Artist:</label>
+            <input type="text" class="form-control" id="artist" name="artist" value="<%= artWork.artist %>" required>
+          </div>
+
+          <div class="form-group">
+            <label for="image">Image:</label>
+            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+            <% if (artWork.imageURL) { %>
+              <p>Current image:</p>
+              <img src="<%= artWork.imageURL %>" alt="Current image" class="img-thumbnail" style="max-height: 200px;">
+            <% } %>
+          </div>
+
+          <div class="form-group">
+            <label for="qrCode">QR Code:</label>
+            <input type="file" class="form-control" id="qrCode" name="qrCode" accept="image/*">
+            <% if (artWork.qrCodeURL) { %>
+              <p>Current QR Code:</p>
+              <img src="<%= artWork.qrCodeURL %>" alt="QR Code" class="img-thumbnail" style="max-height: 200px;">
+            <% } %>
+          </div>
+
+          <div class="form-group">
+            <label for="reservePrice">Reserve Price:</label>
+            <input type="number" class="form-control" id="reservePrice" name="reservePrice" min="1" value="<%= artWork.reservePrice %>" required>
+          </div>
+
+          <div class="form-group">
+            <label for="buyNowPrice">Buy Now Price:</label>
+            <input type="number" class="form-control" id="buyNowPrice" name="buyNowPrice" min="1" value="<%= artWork.buyNowPrice %>" required>
+          </div>
+
+          <button type="submit" class="btn btn-success btn-block">Save Changes</button>
+        </form>
+        <a href="/adminGetAllArtworks" class="btn btn-default btn-block" style="margin-top: 10px;">Cancel</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

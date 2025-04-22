@@ -42,7 +42,16 @@ exports.adminGetAddArtworkForm = (req, res) =>
 {
   res.render('adminNewArtWork');
 };
-  
+
+exports.adminEditArtworkForm = async (req, res) => 
+{
+  const artWork = await ArtWork.findById(req.query.id);
+    if (!artWork) 
+      return res.status(404).send('adminEditArtworkForm: ArtWork not found');
+
+    res.render('adminEditArtWork', { artWork });
+};
+
 exports.adminPostNewArtwork = async (req, res) => 
 {
   try 
@@ -64,6 +73,53 @@ exports.adminPostNewArtwork = async (req, res) =>
     await newArtWork.save();
     res.redirect('/adminGetAllArtWorks');
     console.log("postNewArtwork: "+name+" successfully saved");
+  } 
+  catch (err) 
+  {
+    console.error(err);
+    res.status(500).send('Error saving artwork');
+  }
+};
+
+exports.adminEditArtwork = async (req, res) => 
+{
+  try 
+  {
+    const { artworkID, name, description, artist, reservePrice, buyNowPrice } = req.body;
+    const imageFile = req.files?.image?.[0];
+    const qrCodeFile = req.files?.qrCode?.[0];
+
+    // Find the existing artwork
+    const artWork = await ArtWork.findById(artworkID);
+    if (!artWork) {
+      return res.status(404).send('Artwork not found');
+    }
+
+    // Update basic fields
+    artWork.name = name;
+    artWork.description = description;
+    artWork.artist = artist;
+    artWork.reservePrice = reservePrice;
+    artWork.buyNowPrice = buyNowPrice;
+
+    // Handle optional new image upload
+    if (imageFile) {
+      const uniqueImageName = 'image_' + artWork._id;
+      renameFile(imageFile.path, uniqueImageName);
+      artWork.imageURL = "/images/" + uniqueImageName;
+    }
+
+    // Handle optional new QR code upload
+    if (qrCodeFile) {
+      const uniqueQRCodeName = 'qrCode_' + artWork._id;
+      renameFile(qrCodeFile.path, uniqueQRCodeName);
+      artWork.qrCodeURL = "/images/" + uniqueQRCodeName;
+    }
+
+    await artWork.save();
+
+    console.log("Artwork updated successfully:", name);
+    res.redirect('/adminGetAllArtworks');
   } 
   catch (err) 
   {
