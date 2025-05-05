@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('./partials/head') %>
+  <body class="container py-5">
+    <%- include('./partials/navbar') %>
+
+    <div class="container py-4">
+      <h1 class="text-center mb-2">Top GBGs</h1>
+      <h3 class="text-center mb-3">
+        <a href="/newGBG" class="btn btn-primary btn-lg mt-1">Add GBG</a>
+      </h3>
+      
+      <% if (gbgs.length === 0) { %>
+        <p class="text-muted text-center">No GBGs available.</p>
+      <% } else { %>
+        <% gbgs.forEach(gbg => { %>
+          <div class="card mb-4 shadow-sm">
+            <div class="card-body text-center">
+              <h2 class="display-6 fw-bold">
+                <span class="text-danger d-block d-md-inline">From:</span>
+                <span class="d-block d-md-inline"><%= gbg.phrases[0] %></span>
+              </h2>
+              <h2 class="display-6 fw-bold">
+                <span class="text-danger d-block d-md-inline">Via:</span>
+                <span class="d-block d-md-inline"><%= gbg.phrases[1] %></span>
+              </h2>
+              <h2 class="display-6 fw-bold">
+                <span class="text-danger d-block d-md-inline">To:</span>
+                <span class="d-block d-md-inline"><%= gbg.phrases[2] %></span>
+              </h2>
+
+              <a href="viewGBG?id=<%= gbg._id %>" class="btn btn-primary btn-lg mt-4">View</a>
+            </div>
+          </div>
+        <% }) %>
+      <% } %>
+    </div>
+  </body>
+</html>

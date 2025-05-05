@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+    <%- include('./partials/head') %>
+<body>
+    <%- include('./partials/navbar') %>
+  <div class="container my-5">
+    <div class="card">
+      <div class="card-body">
+        <h3 class="mb-4">Solutions for: </h3>
+        <h2 class="card-title fs-4">
+            <span style="color:red">From: </span><%= gbg.phrases[0] %><br>
+            <span style="color:red">Via : </span><%= gbg.phrases[1] %><br>
+            <span style="color:red">To  : </span><%= gbg.phrases[2] %><br>
+        </h2>
+      </div>
+    </div>
+
+      <div class="container">
+        <div>
+          <a href="newGBGSolution?id=<%= gbg._id %>" class="btn btn-primary btn-lg mt-4">Add solution</a>
+        </div>
+        <br>
+        <% if (solutions.length === 0) { %>
+          <div class="alert alert-warning">No solutions yet for this GBG.</div>
+        <% } %>
+    
+        <% solutions.forEach(solution => { %>
+          <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title mb-3">
+                <span class="text-muted">By:</span> <%= solution.author.name || 'Anonymous' %>
+              </h5>
+    
+              <p class="card-text">
+                → <span class="badge bg-secondary"><%= gbg.phrases[0] %></span>
+                <br>
+                
+                <% solution.phrasesFrom2Via.forEach(phrase => { %>
+                  → <em><%= phrase %></em><br>
+                <% }); %>
+    
+                → <span class="badge bg-info text-dark"><%= gbg.phrases[1] %></span>
+                <br>
+                <% solution.phrasesVia2To.forEach(phrase => { %>
+                  → <em><%= phrase %></em><br>
+                <% }); %>
+    
+                → <span class="badge bg-success"><%= gbg.phrases[2] %></span> 
+              </p>
+    
+              <p class="text-muted mb-0">
+                Submitted on <%= new Date(solution.createdAt).toLocaleString() %>
+              </p>
+              <br>
+              <h5 class="card-title mb-3">
+                <span class="text-muted">Average Scores from <%= solution.voteCount%> votes</span><p></p>
+                <span class="badge bg-secondary">Intelligence: <%= solution.avgIntelligence %></span> 
+                <span class="badge bg-danger">Elegance: <%= solution.avgElegance %></span>
+                <span class="badge bg-info">Originality: <%= solution.avgOriginality %></span>
+              </h5>
+              <p>
+                <a href="scoreGBGSolution?id=<%= solution._id %>" class="btn btn-primary btn-lg mt-4">Score Solution</a>
+              </p>
+            </div>
+          </div>
+        <% }); %>
+      </div>
+  </div>
+</body>
+</html

@@ -1,0 +1,53 @@
+<<!DOCTYPE html>
+<html lang="en">
+    <%- include('./partials/head') %>
+<body class="bg-light py-5">
+
+  <div class="container">
+    <h1 class="mb-4">Create Your GBG Solution</h1>
+    <form action="/newGBGSolution" method="POST" class="card p-4 shadow-sm">
+        <input type="hidden" name="gbgID" value="<%= gbg._id %>">
+
+        <h2 class="card-title fs-4"><span style="color:red">From: </span><%= gbg.phrases[0] %></h2>
+
+        <div class="mb-3">
+            <div id="connectors-before-via" class="mb-2"></div>
+            <button type="button" class="btn btn-outline-primary btn-sm" onclick="addConnector('before')">Add Connector</button>
+        </div>
+
+        <h2 class="card-title fs-4"><span style="color:red"> Via: </span><%= gbg.phrases[1] %></h2>
+
+        <div class="mb-3">
+            <div id="connectors-after-via" class="mb-2"></div>
+            <button type="button" class="btn btn-outline-primary btn-sm" onclick="addConnector('after')">Add Connector</button>
+        </div>
+
+        <h2 class="card-title fs-4"><span style="color:red"> To: </span><%= gbg.phrases[2] %></h2>
+
+        <button type="submit" class="btn btn-success">Submit Solution</button>
+    </form>
+    <a href="/viewGBG?id=<%= solution.gbg %>" class="btn btn-outline-secondary">Cancel</a>
+
+  </div>
+
+  <script>
+    function addConnector(position) 
+    {
+      const containerId = position === 'before' ? 'connectors-before-via' : 'connectors-after-via';
+      const inputName = position === 'before' ? 'connectorsBeforeVia' : 'connectorsAfterVia';
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'input-group mb-2';
+
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.name = inputName;
+      input.className = 'form-control';
+      input.placeholder = 'Connector Phrase';
+
+      wrapper.appendChild(input);
+      document.getElementById(containerId).appendChild(wrapper);
+    }
+  </script>
+</body>
+</html>
