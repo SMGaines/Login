@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
     <%- include('./partials/head') %>
-<body>
+  <body background='images/gbg_background.jpg'>
+ 
     <%- include('./partials/navbar') %>
   <div class="container my-5">
-    <div class="card">
+    <div class="card mb-4 shadow-sm bg-transparent-card">
       <div class="card-body">
         <h3 class="mb-4">Solutions for: </h3>
         <h2 class="card-title fs-4">
@@ -12,20 +13,19 @@
             <span style="color:red">Via : </span><%= gbg.phrases[1] %><br>
             <span style="color:red">To  : </span><%= gbg.phrases[2] %><br>
         </h2>
+        <div>
+          <a href="newGBGSolution?id=<%= gbg._id %>" class="btn btn-primary btn-lg mt-4">Add solution</a>
+        </div>
       </div>
     </div>
 
       <div class="container">
-        <div>
-          <a href="newGBGSolution?id=<%= gbg._id %>" class="btn btn-primary btn-lg mt-4">Add solution</a>
-        </div>
-        <br>
         <% if (solutions.length === 0) { %>
           <div class="alert alert-warning">No solutions yet for this GBG.</div>
         <% } %>
     
         <% solutions.forEach(solution => { %>
-          <div class="card mb-4 shadow-sm">
+          <div class="card mb-4 shadow-sm bg-transparent-card">
             <div class="card-body">
               <h5 class="card-title mb-3">
                 <span class="text-muted">By:</span> <%= solution.author.name || 'Anonymous' %>

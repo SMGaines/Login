@@ -53,7 +53,6 @@ exports.viewGBG = async (req, res) =>
 
 exports.renderNewGBGForm = (req, res) => 
 {
-  console.log("gbgController:renderNewGBGForm");
   res.render('newGBGForm',{ error: '' });
 };
 
@@ -64,7 +63,6 @@ exports.createNewGBG = async (req, res) =>
     var phrases=req.body.words;
     for (var i=0;i<phrases.length;i++)
     {
-      console.log("Phrase: "+i+" :["+phrases[i]+"]");
       if (phrases[i].length < 3 || phrases[i].length > 20)
         return res.render('/newGBG', { error: 'Each phrase must be 3-20 chars' });
     }
@@ -107,7 +105,6 @@ exports.newGBGSolution = async (req, res) =>
     const from_via = normalizeArray(req.body.connectorsBeforeVia);
     const via_to = normalizeArray(req.body.connectorsAfterVia);
     const player=req.user;
-    console.log(player+"/"+from_via[0]+"/"+via_to[0]+"/["+req.body.gbgID+"]");
     const solution = new Solution({
       gbg: req.body.gbgID,
       author: req.user.id, 
@@ -145,7 +142,6 @@ exports.scoreGBGSolution = async (req, res) =>
 {
   try 
   {
-    console.log("scoreGBGSolution: ["+req.body.solution+"]");
     const result = await createSolutionScore(req.body, req.user);
     const solution=await Solution.findById(req.body.solution)
     res.redirect('viewGBG?id='+solution.gbg);
@@ -159,7 +155,6 @@ exports.scoreGBGSolution = async (req, res) =>
 
 createSolutionScore = async (voteData, player) => 
 {
-  console.log("createSolutionScore: ["+voteData+"] Player: ["+player.id+"]");
   const gbgScore = new Vote({
     voter: player.id, 
     solution: voteData.solution,
@@ -176,14 +171,12 @@ normalizeArray = (field) => Array.isArray(field) ? field : field ? [field] : [];
 
 async function getSolutionsByGbgId(gbgId) 
 {
-  console.log("getSolutionsByGbgId: "+gbgId);
   try 
   {
     const solutions = await Solution.find({ gbg: gbgId })
       .populate('author') // Optional: populates author details from Player model
       .populate('gbg')    // Optional: populates GBG details
       .sort({ createdAt: -1 }); // Optional: newest first
-      console.log("getSolutionsByGbgId: SL: "+solutions.length);
     return solutions;
   } 
   catch (err) 

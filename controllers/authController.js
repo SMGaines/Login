@@ -53,9 +53,6 @@ exports.login = async (req, res) =>
     secure:false,
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
-  console.log('Set cookie token:', token);
-  // Redirect to originally intended URL or home
-  console.log("login: ["+req.body.redirect+"]");
   const redirectTo = req.body.redirect || '/';
   res.redirect(redirectTo);
 };
