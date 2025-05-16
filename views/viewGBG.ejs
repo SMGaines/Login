@@ -4,10 +4,12 @@
   <body background='images/gbg_background.jpg'>
  
     <%- include('./partials/navbar') %>
+
   <div class="container my-5">
     <div class="card mb-4 shadow-sm bg-transparent-card">
       <div class="card-body">
-        <h3 class="mb-4">Solutions for: </h3>
+        <h3 class="mb-3"><span style="color:red">Author:</span> <%= gbg.creator_name %></h3>
+        <h6 class="text-muted mb-3"><%= gbg.comment %></h6>
         <h2 class="card-title fs-4">
             <span style="color:red">From: </span><%= gbg.phrases[0] %><br>
             <span style="color:red">Via : </span><%= gbg.phrases[1] %><br>
@@ -21,15 +23,16 @@
 
       <div class="container">
         <% if (solutions.length === 0) { %>
-          <div class="alert alert-warning">No solutions yet for this GBG.</div>
+          <div class="alert alert-warning">No solutions yet for this game.</div>
         <% } %>
     
         <% solutions.forEach(solution => { %>
           <div class="card mb-4 shadow-sm bg-transparent-card">
             <div class="card-body">
               <h5 class="card-title mb-3">
-                <span class="text-muted">By:</span> <%= solution.author.name || 'Anonymous' %>
+                <span style="color:red">By:</span> <%= solution.author.username || 'Anonymous' %> (<%= new Date(solution.createdAt).toLocaleDateString()%>)
               </h5>
+              <h6 class="text-muted mb-3"><%= solution.comment %></h6>
     
               <p class="card-text">
                 → <span class="badge bg-secondary"><%= gbg.phrases[0] %></span>
@@ -47,19 +50,16 @@
     
                 → <span class="badge bg-success"><%= gbg.phrases[2] %></span> 
               </p>
-    
-              <p class="text-muted mb-0">
-                Submitted on <%= new Date(solution.createdAt).toLocaleString() %>
-              </p>
-              <br>
+               <br>
               <h5 class="card-title mb-3">
-                <span class="text-muted">Average Scores from <%= solution.voteCount%> votes</span><p></p>
-                <span class="badge bg-secondary">Intelligence: <%= solution.avgIntelligence %></span> 
-                <span class="badge bg-danger">Elegance: <%= solution.avgElegance %></span>
-                <span class="badge bg-info">Originality: <%= solution.avgOriginality %></span>
+                <span class="badge bg-success">Overall: <%= ((solution.avgIntelligence + solution.avgElegance + solution.avgOriginality)/3).toFixed(1)%></span>
+                <p></p>
+                <span class="badge bg-secondary">Intelligence: <%= solution.avgIntelligence.toFixed(1) %></span> 
+                <span class="badge bg-danger">Elegance: <%= solution.avgElegance.toFixed(1) %></span>
+                <span class="badge bg-info">Originality: <%= solution.avgOriginality.toFixed(1) %></span>
               </h5>
               <p>
-                <a href="scoreGBGSolution?id=<%= solution._id %>" class="btn btn-primary btn-lg mt-4">Score Solution</a>
+                <a href="scoreGBGSolution?gbgID=<%= gbg._id %>&solutionID=<%= solution._id %>" class="btn btn-primary btn-lg mt-4">Score Solution</a>
               </p>
             </div>
           </div>
@@ -67,4 +67,4 @@
       </div>
   </div>
 </body>
-</html
+</html>

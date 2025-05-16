@@ -5,13 +5,13 @@
     <%- include('./partials/navbar') %>
 
     <div class="container py-4">
-      <h1 class="text-center mb-2">Top GBGs</h1>
+      <h1 class="text-center mb-2">Top Games</h1>
       <h3 class="text-center mb-3">
-        <a href="/newGBG" class="btn btn-primary btn-lg mt-1">Add GBG</a>
+        <a href="/newGBG" class="btn btn-primary btn-lg mt-1">Add New Game</a>
       </h3>
       
       <% if (gbgs.length === 0) { %>
-        <p class="text-muted text-center">No GBGs available.</p>
+        <p class="text-muted text-center">No Games available.</p>
       <% } else { %>
         <% gbgs.forEach(gbg => { %>
           <div class="card mb-4 shadow-sm bg-transparent-card">
@@ -27,6 +27,10 @@
               <h3 class="display-9 fw-bold">
                 <span class="text-danger d-block d-md-inline">To:</span>
                 <span class="d-block d-md-inline"><%= gbg.phrases[2] %></span>
+              </h3>
+              <h3 class="fs-6">
+                <span class="text-danger d-block d-md-inline">Solutions:</span>
+                <span class="d-block d-md-inline"><%= gbg.numSolutions %></span>
               </h3>
 
               <a href="viewGBG?id=<%= gbg._id %>" class="btn btn-primary btn-lg mt-4">View</a>

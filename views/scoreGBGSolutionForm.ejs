@@ -4,23 +4,30 @@
   <body class="container py-4">
     <%- include('./partials/navbar') %>
 
-    <h1 class="mb-4">Score This Solution</h1>
+    <h4 class="mb-4">Score This Solution</h4>
 
-    <div class="mb-4">
-      <h4>From → Via</h4>
-      <ul class="list-group mb-3">
-        <% solution.phrasesFrom2Via.forEach(phrase => { %>
-          <li class="list-group-item"><%= phrase %></li>
-        <% }) %>
-      </ul>
+    <div class="card mb-4 shadow-sm bg-transparent-card">
+      <div class="card-body">
+        <h5 class="card-title mb-3">
+          <span class="text-muted">By:</span> <%= solution.author.name || 'Anonymous' %>
+        </h5>
 
-      <h4>Via → To</h4>
-      <ul class="list-group">
-        <% solution.phrasesVia2To.forEach(phrase => { %>
-          <li class="list-group-item"><%= phrase %></li>
-        <% }) %>
-      </ul>
-    </div>
+        <p class="card-text">
+          → <span class="badge bg-secondary"><%= gbg.phrases[0] %></span>
+          <br>
+          
+          <% solution.phrasesFrom2Via.forEach(phrase => { %>
+            → <em><%= phrase %></em><br>
+          <% }); %>
+
+          → <span class="badge bg-info text-dark"><%= gbg.phrases[1] %></span>
+          <br>
+          <% solution.phrasesVia2To.forEach(phrase => { %>
+            → <em><%= phrase %></em><br>
+          <% }); %>
+
+          → <span class="badge bg-success"><%= gbg.phrases[2] %></span> 
+        </p>
 
     <form action="/scoreGBGSolution" method="POST">
       <input type="hidden" name="solution" value="<%= solution._id %>">
@@ -49,8 +56,14 @@
         </div>
       </div>
 
+      <div class="mb-4">
+        <label for="phrase3" class="form-label">Comment</label>
+        <input type="text" class="form-control" id="comment" name="comment" required>
+      </div>
+
       <button type="submit" class="btn btn-primary">Submit Score</button>
     </form>
+    <br>
     <a href="/viewGBG?id=<%= solution.gbg %>" class="btn btn-outline-secondary">Cancel</a>
     <% if (error) { %>
       <div class="alert alert-danger mt-3"><%= error %></div>

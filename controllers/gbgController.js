@@ -67,10 +67,13 @@ exports.createNewGBG = async (req, res) =>
         return res.render('/newGBG', { error: 'Each phrase must be 3-20 chars' });
     }
     console.log("createNewGBG: ["+req.user.id+"]");
+    const player = await Player.findById(req.user.id);
     // Create new question
     const gbg = new GBG({
       creator: req.user.id, // assumes authentication middleware sets req.user
-      phrases: phrases
+      creator_name: player.username,
+      phrases: phrases,
+      comment: req.body.comment || ""
     });
   
     await gbg.save();
@@ -105,11 +108,15 @@ exports.newGBGSolution = async (req, res) =>
     const from_via = normalizeArray(req.body.connectorsBeforeVia);
     const via_to = normalizeArray(req.body.connectorsAfterVia);
     const player=req.user;
+    console.log("newGBGSolution: comment: ["+req.body.comment+"]");
+    const comment=req.body.comment;
+
     const solution = new Solution({
       gbg: req.body.gbgID,
       author: req.user.id, 
       phrasesFrom2Via: from_via,
-      phrasesVia2To: via_to
+      phrasesVia2To: via_to,
+      comment:comment
     });
   
     await solution.save();
@@ -126,10 +133,14 @@ exports.renderScoreGBGSolutionForm = async (req, res) =>
 {
   try 
   {
-    const solution = await Solution.findById(req.query.id);
+    const gbg = await GBG.findById(req.query.gbgID);
+    if (!gbg) 
+      return res.status(404).send('GBG not found');
+
+    const solution = await Solution.findById(req.query.solutionID);
     if (!solution) 
       return res.status(404).send('Solution not found');
-    res.render('scoreGBGSolutionForm',{ solution, error: '' });
+    res.render('scoreGBGSolutionForm',{ gbg,solution, error: '' });
   } 
   catch (err) 
   {
@@ -157,6 +168,7 @@ createSolutionScore = async (voteData, player) =>
 {
   const gbgScore = new Vote({
     voter: player.id, 
+    comment:voteData.comment,
     solution: voteData.solution,
     scoreIntelligence: voteData.scoreIntelligence,
     scoreElegance: voteData.scoreElegance,
@@ -189,7 +201,7 @@ async function getSolutionsByGbgId(gbgId)
 const updateSolutionStats = async (solutionId) => 
 {
   const stats = await Vote.aggregate([
-    { $match: { solution: solutionId } },
+  { $match: { solution: solutionId } },
     {
       $group: {
         _id: "$solution",
@@ -203,6 +215,7 @@ const updateSolutionStats = async (solutionId) =>
 
   if (stats.length) 
   {
+
     const { avgIntelligence, avgOriginality, avgElegance, voteCount } = stats[0];
     await Solution.findByIdAndUpdate(solutionId, {
       avgIntelligence,

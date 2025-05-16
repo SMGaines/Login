@@ -1,7 +1,8 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
     <%- include('./partials/head') %>
 <body class="bg-light py-5">
+   <%- include('./partials/navbar') %>
 
   <div class="container">
     <h1 class="mb-4">Create Your GBG Solution</h1>
@@ -24,9 +25,13 @@
 
         <h2 class="card-title fs-4"><span style="color:red"> To: </span><%= gbg.phrases[2] %></h2>
 
-        <button type="submit" class="btn btn-success">Submit Solution</button>
+        <div class="mb-4">
+          <label for="phrase3" class="form-label">Comment</label>
+          <input type="text" class="form-control" id="comment" name="comment" required>
+        </div>
+          <button type="submit" class="btn btn-success">Submit Solution</button>
     </form>
-    <a href="/viewGBG?id=<%= solution.gbg %>" class="btn btn-outline-secondary">Cancel</a>
+    <a href="/viewGBG?id=<%= gbg._id %>" class="btn btn-outline-secondary">Cancel</a>
 
   </div>
 
@@ -45,7 +50,19 @@
       input.className = 'form-control';
       input.placeholder = 'Connector Phrase';
 
+      const buttonWrapper = document.createElement('span');
+      buttonWrapper.className = 'input-group-text p-0';
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'btn btn-danger btn-sm';
+      removeBtn.textContent = 'X';
+      removeBtn.onclick = () => wrapper.remove();
+
+      buttonWrapper.appendChild(removeBtn);
       wrapper.appendChild(input);
+      wrapper.appendChild(buttonWrapper);
+
       document.getElementById(containerId).appendChild(wrapper);
     }
   </script>

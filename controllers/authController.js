@@ -43,12 +43,17 @@ exports.login = async (req, res) =>
   const { email, password } = req.body;
   const player = await Player.findOne({ email });
 
-  if (!player || !(await player.comparePassword(password)))
+  var validPassword=await player.comparePassword(password);
+
+  if (!player || !validPassword)
     return res.render('auth/login', { redirect: '/', error: 'Invalid credentials' });
 
-  const token = jwt.sign({ id: player._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+  // original: const token = jwt.sign({ id: player._id }, process.env.JWT_SECRET, { expiresIn: '7d' });
+  const token = jwt.sign(
+  { id: player._id, username: player.username, role: player.role },process.env.JWT_SECRET, { expiresIn: '7d' });
 
-  res.cookie('token', token, {
+  res.cookie('token', token, 
+  {
     httpOnly: true,
     secure:false,
     maxAge: 7 * 24 * 60 * 60 * 1000,
@@ -57,28 +62,12 @@ exports.login = async (req, res) =>
   res.redirect(redirectTo);
 };
 
-exports.removeAllPlayers = async (req, res) => 
-{
-    console.log("Emptying players");
-    await Player.deleteMany();
-}
-
-exports.removeAllGBGs = async (req, res) => 
-{
-      console.log("Emptying GBGs");
-      await GBG.deleteMany();
-}
-
-exports.removeAllSolutions = async (req, res) => 
-{
-      console.log("Emptying solutions");
-      await Solution.deleteMany();
-}
 
 exports.renderForgotPassword = (req, res) => res.render('auth/forgot-password', { error: '', message: '' });
 
 exports.forgotPassword = async (req, res) => {
   const { email } = req.body;
+  console.log("forgotPassword: ["+email+"]");
   const player = await Player.findOne({ email });
   if (!player) return res.render('auth/forgot-password', { error: 'Player not found', message: '' });
 
@@ -89,15 +78,16 @@ exports.forgotPassword = async (req, res) => {
   player.resetPasswordExpires = Date.now() + 3600000;
   await player.save();
 
-  const resetLink = `http://yourdomain.com/reset-password/${token}`;
+  const resetLink = getMyURL(req)+"/reset-password/"+token;
   await sendEmail(email, 'Reset your password', `Click to reset: ${resetLink}`);
 
-  res.render('auth/forgot-password', { message: 'If that email exists, we sent a reset link.' });
+  res.render('auth/forgot-password', { error: '', message: 'If that email exists, we sent a reset link.' });
 };
 
-exports.renderResetPassword = (req, res) => res.render('auth/reset-password', { token: req.params.token });
+exports.renderResetPassword = (req, res) => res.render('auth/reset-password', { error:'', token: req.params.token });
 
-exports.resetPassword = async (req, res) => {
+exports.resetPassword = async (req, res) => 
+{
   const hash = crypto.createHash('sha256').update(req.params.token).digest('hex');
   const player = await Player.findOne({
     resetPasswordToken: hash,
@@ -113,3 +103,10 @@ exports.resetPassword = async (req, res) => {
 
   res.redirect('/login');
 };
+
+getMyURL=function(req)
+{
+  const protocol = req.protocol;
+  const host = req.get('host'); 
+  return protocol+"://"+host;
+}
