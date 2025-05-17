@@ -25,6 +25,8 @@ router.post('/scoreGBGSolution', utils.isAuthenticated, gbgController.scoreGBGSo
 router.get('/newGBGSolution', utils.isAuthenticated,gbgController.renderNewGBGSolutionForm);
 router.post('/newGBGSolution', utils.isAuthenticated, gbgController.newGBGSolution);
 
+router.get('/viewSolutionScores', utils.isAuthenticated,gbgController.viewSolutionScores);
+
 router.get('/forgot-password', authController.renderForgotPassword);
 router.post('/forgot-password', authController.forgotPassword);
 

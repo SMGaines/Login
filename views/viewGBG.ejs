@@ -16,7 +16,7 @@
             <span style="color:red">To  : </span><%= gbg.phrases[2] %><br>
         </h2>
         <div>
-          <a href="newGBGSolution?id=<%= gbg._id %>" class="btn btn-primary btn-lg mt-4">Add solution</a>
+          <a href="newGBGSolution?gbgID=<%= gbg._id %>" class="btn btn-primary btn-lg mt-4">Add solution</a>
         </div>
       </div>
     </div>
@@ -52,7 +52,7 @@
               </p>
                <br>
               <h5 class="card-title mb-3">
-                <span class="badge bg-success">Overall: <%= ((solution.avgIntelligence + solution.avgElegance + solution.avgOriginality)/3).toFixed(1)%></span>
+                <span class="badge bg-success">Overall: <%= ((solution.avgIntelligence + solution.avgElegance + solution.avgOriginality)/3).toFixed(1)%> from <%= solution.voteCount %> votes</span>
                 <p></p>
                 <span class="badge bg-secondary">Intelligence: <%= solution.avgIntelligence.toFixed(1) %></span> 
                 <span class="badge bg-danger">Elegance: <%= solution.avgElegance.toFixed(1) %></span>
@@ -60,6 +60,7 @@
               </h5>
               <p>
                 <a href="scoreGBGSolution?gbgID=<%= gbg._id %>&solutionID=<%= solution._id %>" class="btn btn-primary btn-lg mt-4">Score Solution</a>
+                <a href="viewSolutionScores?gbgID=<%= gbg._id %>&solutionID=<%= solution._id %>" class="btn btn-primary btn-lg mt-4">View Scores</a>
               </p>
             </div>
           </div>

@@ -29,7 +29,7 @@
           → <span class="badge bg-success"><%= gbg.phrases[2] %></span> 
         </p>
 
-    <form action="/scoreGBGSolution" method="POST">
+    <form action="/scoreGBGSolution" method="POST"  class="card p-4 shadow-sm">
       <input type="hidden" name="solution" value="<%= solution._id %>">
 
       <div class="mb-4">
@@ -61,10 +61,11 @@
         <input type="text" class="form-control" id="comment" name="comment" required>
       </div>
 
-      <button type="submit" class="btn btn-primary">Submit Score</button>
+      <button type="submit" class="btn btn-primary">Submit Score</button><br>
+      <a href="/viewGBG?id=<%= solution.gbg %>" class="btn btn-outline-secondary">Cancel</a>
     </form>
     <br>
-    <a href="/viewGBG?id=<%= solution.gbg %>" class="btn btn-outline-secondary">Cancel</a>
+   
     <% if (error) { %>
       <div class="alert alert-danger mt-3"><%= error %></div>
     <% } %>
