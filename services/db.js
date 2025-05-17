@@ -176,7 +176,7 @@ exports.findVotesBySolutionID = async (solutionID) =>
 {
     try 
     {
-        return await Votes.findById(solutionID);
+      return await Vote.find({ solution: solutionID });
     }
     catch(err)
     {
@@ -234,6 +234,7 @@ exports.createSolutionScore = async (voteData, player) =>
 {
   const gbgScore = new Vote({
     voter: player.id, 
+    voterName:player.username,
     comment:voteData.comment,
     solution: voteData.solution,
     scoreIntelligence: voteData.scoreIntelligence,

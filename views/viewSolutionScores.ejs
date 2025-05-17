@@ -22,11 +22,6 @@
     </div>
 
       <div class="container">
-        <% if (solutions.length === 0) { %>
-          <div class="alert alert-warning">No solutions yet for this game.</div>
-        <% } %>
-    
-        <% solutions.forEach(solution => { %>
           <div class="card mb-4 shadow-sm bg-transparent-card">
             <div class="card-body">
               <h5 class="card-title mb-3">
@@ -58,13 +53,25 @@
                 <span class="badge bg-danger">Elegance: <%= solution.avgElegance.toFixed(1) %></span>
                 <span class="badge bg-info">Originality: <%= solution.avgOriginality.toFixed(1) %></span>
               </h5>
+              <h4>Individual Scores</h4>
+
+              <% votes.forEach(vote => { %>
+                <h5 class="card-title mb-3">
+                <span class="badge bg-secondary">Intelligence: <%= vote.scoreIntelligence.toFixed(1) %></span> 
+                <span class="badge bg-danger">Elegance: <%= vote.scoreElegance.toFixed(1) %></span>
+                <span class="badge bg-info">Originality: <%= vote.scoreOriginality.toFixed(1) %></span>
+                <br>
+                <%= vote.voterName %>
+                <br>
+                 → <em><%= vote.comment %> </em><br>
+                </h5>
+
+              <% }); %>
               <p>
                 <a href="scoreGBGSolution?gbgID=<%= gbg._id %>&solutionID=<%= solution._id %>" class="btn btn-primary btn-lg mt-4">Score Solution</a>
-                <a href="viewSolutionScores?gbgID=<%= gbg._id %>&solutionID=<%= solution._id %>" class="btn btn-primary btn-lg mt-4">View Scores</a>
               </p>
             </div>
           </div>
-        <% }); %>
       </div>
   </div>
 </body>

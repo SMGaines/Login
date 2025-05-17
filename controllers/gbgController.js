@@ -102,7 +102,7 @@ exports.newGBGSolution = async (req, res) =>
     const from_via = normalizeArray(req.body.connectorsBeforeVia);
     const via_to = normalizeArray(req.body.connectorsAfterVia);
 
-    var result=await db.saveNewSolution(req.body.gbgID,req.user.id,from_via,via_to,req.body.comment);
+    var result=await db.createNewSolution(req.body.gbgID,req.user.id,from_via,via_to,req.body.comment);
 
     res.redirect('viewGBG?id='+req.body.gbgID);
   } 
@@ -155,7 +155,8 @@ exports.viewSolutionScores= async(req,res) =>
 {
   try
   {
-    const gbg = await db.findGBGByID(req.query.id);
+    console.log("gbgController: viewSolutionScores: ["+req.query.gbgID+"]");
+    const gbg = await db.findGBGByID(req.query.gbgID);
     if (!gbg) 
     {
       console.log("gbgController: viewSolutionScores: Unknown GBG");
@@ -163,13 +164,17 @@ exports.viewSolutionScores= async(req,res) =>
       return;
     }    
     const solution=await db.findSolutionByID(req.query.solutionID);
-    const scores=await db.findVotesBySolutionID(req.query.solutionID);
-    res.render('scoreGBGSolutionForm',{ solution, gbg, scores, error: '' });
+    console.log("Solution: "+solution);
+    var votes=await db.findVotesBySolutionID(req.query.solutionID);
+    if (votes==null)
+      votes=[];
+    console.log("Num votes: "+votes.length);
+    res.render('viewSolutionScores',{ solution, gbg, votes, error: '' });
   }
   catch(err)
   {
     console.log("viewSolutionScores: ERROR:["+err+"]");
-    res.render('viewSolutionScores',{ error: 'Buggered' });
+   res.redirect('/'); 
   }
 }
 

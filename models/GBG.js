@@ -66,6 +66,7 @@ solutionSchema.post('save', async function(doc, next)
 const voteSchema = new Schema({
   solution: { type: Schema.Types.ObjectId, ref: 'Solution', required: true },
   voter: { type: Schema.Types.ObjectId, ref: 'Player', required: true },
+  voterName: { type: String, required: true },
   scoreIntelligence: { type: Number, min: 1, max: 10, required: true },
   scoreOriginality: { type: Number, min: 1, max: 10, required: true },
   scoreElegance: { type: Number, min: 1, max: 10, required: true },

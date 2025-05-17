@@ -37,4 +37,5 @@ router.post('/reset-password/:token', authController.resetPassword);
 router.get('/clearPlayers', utils.isAdminAuthenticated, adminController.removeAllPlayers);
 router.get('/clearGBGs',utils.isAdminAuthenticated,adminController.removeAllGBGs);
 router.get('/clearSolutions',utils.isAdminAuthenticated,adminController.removeAllSolutions);
+router.get('/clearVotes',utils.isAdminAuthenticated,adminController.removeAllVotes);
 module.exports = router;
