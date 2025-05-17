@@ -1,6 +1,4 @@
 const db = require('../services/db');
-//const crypto = require('crypto');
-//const e = require('express');
 
 exports.dashboard = async (req, res) => 
 {
@@ -57,12 +55,13 @@ exports.createNewGBG = async (req, res) =>
     for (var i=0;i<phrases.length;i++)
     {
       if (phrases[i].length < 3 || phrases[i].length > 20)
-        return res.render('/newGBG', { error: 'Each phrase must be 3-20 chars' });
+        return res.render('newGBGForm', { error: 'Each phrase must be 3-20 chars' });
     }
-    const player = db.findPlayerByID(req.user.id);
-    if (player)
+    const playerName = await db.getPlayerNameFromID(req.user.id);
+    if (playerName!="")
     {
-      var result= await db.createNewGBG(req.user.id,player.username,phrases,req.body.comment || "");
+      console.log("gbgController: createNewGBG: ["+playerName+"]");
+      var result= await db.createNewGBG(req.user.id,playerName,phrases,req.body.comment || "");
     }
     else
       console.log("gbgController: createNewGBG: Failed to find player: ["+req.user.id+"]");
@@ -80,7 +79,6 @@ exports.renderNewGBGSolutionForm = async (req, res) =>
 {
   try 
   {
-    console.log("gbgController: renderNewGBGSolutionForm: gbgID: ["+req.query.gbgID+"]");
     const gbg = await db.findGBGByID(req.query.gbgID);
     if (!gbg) 
     {
@@ -119,7 +117,6 @@ exports.renderScoreGBGSolutionForm = async (req, res) =>
 {
   try 
   {
-    console.log("gbgController: renderScoreGBGSolutionForm: gbgID: ["+req.query.gbgID+"]");
     const gbg = await db.findGBGByID(req.query.gbgID);
     if (!gbg) 
     {
