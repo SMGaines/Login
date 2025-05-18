@@ -2,6 +2,7 @@ const { Player } = require('../models/GBG');
 const { Solution } = require('../models/GBG');
 const { GBG } = require('../models/GBG');
 const { Vote } = require('../models/GBG');
+const db = require('../services/db');
 
 exports.removeAllPlayers = async (req, res) => 
 {
@@ -25,4 +26,10 @@ exports.removeAllVotes = async (req, res) =>
 {
       console.log("Emptying votes");
       await Vote.deleteMany();
+}
+
+exports.getCacheHitPercentage= async (req, res) => 
+{
+      var percent=db.getCacheHitPercentage();
+      res.send({ percent: percent });
 }

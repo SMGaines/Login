@@ -8,7 +8,7 @@ exports.dashboard = async (req, res) =>
     if (gbgs==null)
     {
       console.error('gbgController: GBGs null:', err.message);
-      res.render('auth/login', { redirect: (req.query.redirect || '/'), error: '' });
+      res.redirect('/');
     }
     else
       res.render('dashboard', { gbgs }); 
@@ -30,7 +30,7 @@ exports.viewGBG = async (req, res) =>
       res.redirect('/'); 
       return;
     }
-    const solutions = await db.findSolutionsByGBGID(req.query.id);
+    var solutions = await db.findSolutionsByGBGID(req.query.id);
     if (!solutions) 
       solutions=[];
     res.render('viewGBG', { gbg, solutions });
@@ -164,11 +164,9 @@ exports.viewSolutionScores= async(req,res) =>
       return;
     }    
     const solution=await db.findSolutionByID(req.query.solutionID);
-    console.log("Solution: "+solution);
     var votes=await db.findVotesBySolutionID(req.query.solutionID);
     if (votes==null)
       votes=[];
-    console.log("Num votes: "+votes.length);
     res.render('viewSolutionScores',{ solution, gbg, votes, error: '' });
   }
   catch(err)

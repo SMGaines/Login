@@ -5,7 +5,6 @@ const authController = require('../controllers/authController');
 const adminController = require('../controllers/adminController');
 const utils = require('../services/utils');
 
-
 router.get('/register', authController.renderRegister);
 router.post('/register', authController.register);
 
@@ -38,4 +37,5 @@ router.get('/clearPlayers', utils.isAdminAuthenticated, adminController.removeAl
 router.get('/clearGBGs',utils.isAdminAuthenticated,adminController.removeAllGBGs);
 router.get('/clearSolutions',utils.isAdminAuthenticated,adminController.removeAllSolutions);
 router.get('/clearVotes',utils.isAdminAuthenticated,adminController.removeAllVotes);
+router.get('/cache',utils.isAdminAuthenticated,adminController.getCacheHitPercentage);
 module.exports = router;

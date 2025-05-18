@@ -2,6 +2,17 @@ const { GBG }= require('../models/GBG');
 const { Player } = require('../models/GBG');
 const { Solution } = require('../models/GBG');
 const { Vote } = require('../models/GBG');
+const cache = require('../services/cache');
+var numCacheHits=0;
+var numCacheMisses=0;
+
+exports.getCacheHitPercentage=function()
+{
+  if (numCacheHits+numCacheMisses == 0)
+    return 0;
+  else
+    return (100*(numCacheHits/(numCacheHits+numCacheMisses))).toFixed(1);
+}
 
 exports.createPlayer = async (username, email, password) => 
 { 
@@ -93,7 +104,16 @@ exports.getAllGBGs = async () =>
 {
     try 
     {
-        return await GBG.find();
+      const cachedData=cache.get(CACHE_KEY_ALL_GBGS);
+      if (cachedData)
+      {
+        numCacheHits++;
+        return cachedData;
+      }
+      numCacheMisses++;
+      const data = await GBG.find();
+      cache.set(CACHE_KEY_ALL_GBGS,data);
+      return data;
     }
     catch(err)
     {
@@ -106,7 +126,18 @@ exports.findGBGByID = async (gbgID) =>
 {
     try 
     {
-        return await GBG.findById(gbgID);
+      const cacheKey=CACHE_KEY_GBG_PREFIX+gbgID;
+      const cachedGBG = cache.get(cacheKey);
+      if (cachedGBG) 
+      {
+        numCacheHits++;
+        return cachedGBG;
+      }
+      numCacheMisses++;
+      const gbg= await GBG.findById(gbgID);
+      if (gbg)
+        cache.set(cacheKey,gbg);
+      return gbg;
     }
     catch(err)
     {
@@ -146,10 +177,20 @@ exports.findSolutionsByGBGID= async (gbgID) =>
 {
   try 
   {
+    const cacheKey=CACHE_KEY_SOLUTIONS_PREFIX+gbgID;
+    const cachedSolutions = cache.get(cacheKey);
+    if (cachedSolutions) 
+    {
+      numCacheHits++;
+      return cachedSolutions;
+    }
+    numCacheMisses++;
     const solutions = await Solution.find({ gbg: gbgID })
-      .populate('author') // Optional: populates author details from Player model
-      .populate('gbg')    // Optional: populates GBG details
+      //.populate('author') // Optional: populates author details from Player model
+      //.populate('gbg')    // Optional: populates GBG details
       .sort({ createdAt: -1 }); // Optional: newest first
+    if (solutions)
+        cache.set(cacheKey,solutions);
     return solutions;
   } 
   catch (err) 
@@ -161,22 +202,43 @@ exports.findSolutionsByGBGID= async (gbgID) =>
 
 exports.findSolutionByID = async (solutionID) => 
 {
-    try 
+  try 
+  {
+    const cacheKey=CACHE_KEY_SOLUTION_PREFIX+solutionID;
+    const cachedSolution= cache.get(cacheKey);
+    if (cachedSolution) 
     {
-        return await Solution.findById(solutionID);
+      numCacheHits++;
+      return cachedSolution;
     }
-    catch(err)
-    {
-      console.log("db: findSolutionByID: ERROR:["+err+"]");
-      return null;
-    }
+    numCacheMisses++;
+    const solution = await Solution.findById(solutionID);
+    if (solution)
+      cache.set(cacheKey,solution);
+    return solution;
+  }
+  catch(err)
+  {
+    console.log("db: findSolutionByID: ERROR:["+err+"]");
+    return null;
+  }
 }
 
 exports.findVotesBySolutionID = async (solutionID) => 
 {
     try 
     {
-      return await Vote.find({ solution: solutionID });
+      const cacheKey=CACHE_KEY_VOTE_PREFIX+solutionID;
+      const cachedVotes = cache.get(cacheKey);
+      if (cachedVotes) 
+      {
+        numCacheHits++;
+        return cachedVotes;
+      }
+      numCacheMisses++;
+      const votes = await Vote.find({ solution: solutionID });
+      if (votes)
+        cache.set(cacheKey,votes);
     }
     catch(err)
     {
@@ -197,6 +259,7 @@ exports.createNewGBG = async (creatorID,creatorName,phrases,comment) =>
         });
   
         await gbg.save();
+        cache.del(CACHE_KEY_ALL_GBGS); // Invalidate the cache
         console.log("db: createNewGBG: Success");
         return 0;
     }
@@ -220,6 +283,7 @@ exports.createNewSolution = async (gbgID,authorID,phrases1,phrases2,comment) =>
         });
   
         await solution.save();
+        cache.del(CACHE_KEY_SOLUTIONS_PREFIX+gbgID); // Invalidate the cache
         console.log("db: createNewSolution: Success");
         return 0;
     }
@@ -243,6 +307,8 @@ exports.createSolutionScore = async (voteData, player) =>
   });
   await gbgScore.save();
   await updateSolutionStats(gbgScore.solution);
+  cache.del(CACHE_KEY_VOTE_PREFIX+voteData.solution._id); // Invalidate the cache
+
   return gbgScore;
 };
 
