@@ -1,5 +1,5 @@
 const express = require('express');
-const mongoose = require('mongoose');
+
 const dotenv = require('dotenv');
 const app = express();
 const fs = require('fs');
@@ -7,6 +7,7 @@ const path = require('path');
 const session = require('express-session');
 const emailService = require('./services/emailService');
 const attachPlayer = require('./middleware/auth');
+const db = require('./services/db');
 
 dotenv.config();
 
@@ -34,15 +35,8 @@ app.use(attachPlayer);
 init=function()
 {
   console.log("server: init");
-  initDB();
+  db.init();
   emailService.init();
-}
-
-initDB=function()
-{
-  mongoose.connect(process.env.MONGO_URI, {})
-    .then(() => {console.log('MongoDB connected');})
-    .catch((err) => console.log(err));
 }
 
 // Routes

@@ -1,3 +1,5 @@
+const mongoose = require('mongoose');
+
 const { GBG }= require('../models/GBG');
 const { Player } = require('../models/GBG');
 const { Solution } = require('../models/GBG');
@@ -5,6 +7,13 @@ const { Vote } = require('../models/GBG');
 const cache = require('../services/cache');
 var numCacheHits=0;
 var numCacheMisses=0;
+
+exports.init=function()
+{
+  mongoose.connect(process.env.MONGO_URI, {})
+      .then(() => {console.log('Database connected');})
+      .catch((err) => console.log(err));
+}
 
 exports.getCacheHitPercentage=function()
 {
@@ -100,6 +109,33 @@ exports.resetPassword = async (hash,newPassword) =>
     }
 }
 
+exports.findPlayerByID = async (playerID) => 
+{
+    try 
+    {
+      return await Player.findById(playerID);
+    }
+    catch(err)
+    {
+      console.log("db: findPlayerByID: ERROR:["+err+"]");
+      return null;
+    }
+}
+
+exports.getPlayerNameFromID = async (playerID) => 
+{
+    try 
+    {
+      const player= await Player.findById(playerID);
+      return player.username;
+    }
+    catch(err)
+    {
+      console.log("db: findPlayerByID: ERROR:["+err+"]");
+      return "";
+    }
+}
+
 exports.getAllGBGs = async () => 
 {
     try 
@@ -143,33 +179,6 @@ exports.findGBGByID = async (gbgID) =>
     {
       console.log("db: findGBGByID: ERROR:["+err+"]");
       return null;
-    }
-}
-
-exports.findPlayerByID = async (playerID) => 
-{
-    try 
-    {
-        return await Player.findById(playerID);
-    }
-    catch(err)
-    {
-      console.log("db: findPlayerByID: ERROR:["+err+"]");
-      return null;
-    }
-}
-
-exports.getPlayerNameFromID = async (playerID) => 
-{
-    try 
-    {
-      const player= await Player.findById(playerID);
-      return player.username;
-    }
-    catch(err)
-    {
-      console.log("db: findPlayerByID: ERROR:["+err+"]");
-      return "";
     }
 }
 
@@ -239,6 +248,7 @@ exports.findVotesBySolutionID = async (solutionID) =>
       const votes = await Vote.find({ solution: solutionID });
       if (votes)
         cache.set(cacheKey,votes);
+      return votes;
     }
     catch(err)
     {
@@ -307,7 +317,8 @@ exports.createSolutionScore = async (voteData, player) =>
   });
   await gbgScore.save();
   await updateSolutionStats(gbgScore.solution);
-  cache.del(CACHE_KEY_VOTE_PREFIX+voteData.solution._id); // Invalidate the cache
+  cache.del(CACHE_KEY_VOTE_PREFIX+voteData.solution._id); 
+  cache.del(CACHE_KEY_SOLUTION_PREFIX+voteData.solution._id); 
 
   return gbgScore;
 };

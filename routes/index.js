@@ -12,6 +12,7 @@ router.get('/login', authController.renderLogin);
 router.post('/login', authController.login);
 
 router.get('/', gbgController.dashboard);
+router.get('/guide', gbgController.guide);
 
 router.get('/viewGBG', utils.isAuthenticated,gbgController.viewGBG);
 

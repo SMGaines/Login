@@ -20,6 +20,11 @@ exports.dashboard = async (req, res) =>
   }
 };
 
+exports.guide = async (req, res) => 
+{
+  res.render('guide', {  }); 
+};
+
 exports.viewGBG = async (req, res) => 
 {
   try 
