@@ -1,4 +1,6 @@
 const db = require('../services/db');
+const MSG_SCORE_SUBMITTED=1;
+const userMsg=["","Score submitted"];
 
 exports.dashboard = async (req, res) => 
 {
@@ -38,7 +40,10 @@ exports.viewGBG = async (req, res) =>
     var solutions = await db.findSolutionsByGBGID(req.query.id);
     if (!solutions) 
       solutions=[];
-    res.render('viewGBG', { gbg, solutions });
+    const msgNum=req.query.msg;
+    const msgStr=getUserMsg(msgNum);
+
+    res.render('viewGBG', { gbg, solutions, error: msgStr });
   } 
   catch (err) 
   {
@@ -132,6 +137,7 @@ exports.renderScoreGBGSolutionForm = async (req, res) =>
     const solution = await db.findSolutionByID(req.query.solutionID);
     if (!solution) 
       return res.status(404).send('Solution not found');
+
     res.render('scoreGBGSolutionForm',{ gbg,solution, error: '' });
   } 
   catch (err) 
@@ -145,9 +151,24 @@ exports.scoreGBGSolution = async (req, res) =>
 {
   try 
   {
-    const result = await db.createSolutionScore(req.body, req.user);
     const solution=await db.findSolutionByID(req.body.solution);
-    res.redirect('viewGBG?id='+solution.gbg);
+    const gbg = await db.findGBGByID(solution.gbg);
+    if (solution.author==req.user.id)
+    {
+      console.log("db: scoreGBGSolution: Voting for own solution by "+req.user.username);
+      res.render('scoreGBGSolutionForm',{ gbg:gbg, solution: solution, error: "You can't vote for your own solution" });
+      return;
+    }
+    if (!db.userHasVotedForThisSolution(solution,req.user))
+    {
+      const result = await db.createSolutionScore(req.body, req.user);
+      res.redirect('viewGBG?id='+solution.gbg+"&msg="+MSG_SCORE_SUBMITTED);
+    }
+    else
+    {
+      console.log("db: scoreGBGSolution: Duplicate vote by "+req.user.username);
+      res.render('scoreGBGSolutionForm',{ gbg:gbg, solution: solution, error: 'You have already voted for this solution' });
+    }
   }
   catch(err)
   {
@@ -178,6 +199,17 @@ exports.viewSolutionScores= async(req,res) =>
   {
     console.log("viewSolutionScores: ERROR:["+err+"]");
    res.redirect('/'); 
+  }
+}
+
+getUserMsg=function(msgNum)
+{
+  if (!msgNum)
+    return "";
+  switch(msgNum)
+  {
+    case MSG_SCORE_SUBMITTED: return "Score submitted";
+    default: return "";
   }
 }
 

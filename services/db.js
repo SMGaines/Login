@@ -304,6 +304,12 @@ exports.createNewSolution = async (gbgID,authorID,phrases1,phrases2,comment) =>
     }
 }
 
+exports.userHasVotedForThisSolution= async (solution, player) => 
+{
+  const votes = await Vote.find({ solution: solution, voter: player.id });
+  return votes !=null && votes.length==0;
+}
+
 exports.createSolutionScore = async (voteData, player) => 
 {
   const gbgScore = new Vote({

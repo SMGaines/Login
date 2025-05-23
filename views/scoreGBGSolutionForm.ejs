@@ -3,6 +3,7 @@
   <%- include('./partials/head') %>
   <body class="container py-4">
     <%- include('./partials/navbar') %>
+    <%- include('./partials/toast') %>
 
     <h4 class="mb-4">Score This Solution</h4>
 
@@ -65,9 +66,5 @@
       <a href="/viewGBG?id=<%= solution.gbg %>" class="btn btn-outline-secondary">Cancel</a>
     </form>
     <br>
-   
-    <% if (error) { %>
-      <div class="alert alert-danger mt-3"><%= error %></div>
-    <% } %>
   </body>
 </html>
