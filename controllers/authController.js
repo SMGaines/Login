@@ -21,7 +21,7 @@ exports.register = async (req, res) =>
       res.render('auth/register', { error: 'Username or email already in use' });
   }
 };
-
+// ********* WAZNY
 exports.renderLogin = (req, res) => 
 {
   console.log("renderLogin: ["+req.query.redirect+"]");
@@ -33,7 +33,7 @@ exports.renderLogin = (req, res) =>
     res.render('auth/login', { redirect: '/', error: '' });
   }
 }
-
+// ********* WAZNY
 exports.login = async (req, res) => 
 {
   const { email, password } = req.body;

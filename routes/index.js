@@ -8,6 +8,7 @@ const utils = require('../services/utils');
 router.get('/register', authController.renderRegister);
 router.post('/register', authController.register);
 
+// ********* WAZNY
 router.get('/login', authController.renderLogin);
 router.post('/login', authController.login);
 

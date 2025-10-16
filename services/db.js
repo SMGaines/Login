@@ -27,7 +27,7 @@ exports.createPlayer = async (username, email, password) =>
       return -1;
   }
 }
-
+// ********* WAZNY
 exports.loginPlayer= async (email,password) => 
 {
     try 
