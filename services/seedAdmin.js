@@ -1,9 +1,11 @@
-require('dotenv').config();
+require('dotenv').config({ path:'../.env'});
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 const {Player} = require('../models/GBG'); // adjust path
 
-async function createAdmin() {
+async function createAdmin() 
+{
+  console.log("createAdmin: "+process.env.MONGO_URI);
   await mongoose.connect(process.env.MONGO_URI);
 
   const existingAdmin = await Player.findOne({ username: 'admin' });
@@ -16,7 +18,7 @@ async function createAdmin() {
 
   const adminUser = new Player({
     username: 'admin',
-    email: 'steve.gaines@yahoo.co.uk',
+    email: 'sgaines@redhat.com',
     password: hashedPassword,
     role: 'admin'
   });

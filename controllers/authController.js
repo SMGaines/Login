@@ -54,7 +54,6 @@ exports.login = async (req, res) =>
   res.redirect(redirectTo);
 };
 
-
 exports.renderForgotPassword = (req, res) => res.render('auth/forgot-password', { error: '', message: '' });
 
 exports.forgotPassword = async (req, res) => 

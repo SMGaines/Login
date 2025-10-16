@@ -34,7 +34,7 @@ exports.isAdminAuthenticated=function(req, res, next)
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     if (decoded.role !== 'admin') {
       console.warn(`Access denied: user ${decoded.username} is not an admin`);
-      return res.status(403).send('Access denied: Admins only');
+      return res.redirect("/?error='Requires Admin access'" );
     }
     req.user = decoded; // store decoded user info
     return next();
